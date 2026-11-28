@@ -4,7 +4,7 @@ import AuthLayout from '../components/auth/AuthLayout';
 // Forwarded to the owner's inbox by Cloudflare Email Routing. Update LAST_UPDATED
 // whenever this page changes.
 const CONTACT_EMAIL = 'privacy@doneyet.app';
-const LAST_UPDATED = 'November 12, 2026';
+const LAST_UPDATED = 'November 27, 2026';
 
 // Plain-language privacy policy. It describes what this codebase actually does; if a
 // feature changes what's collected or who it's shared with, update this page too.
@@ -60,6 +60,13 @@ function Privacy() {
                         notes, images and PDFs are copied to your own Google Drive, where Google&apos;s privacy policy
                         applies. DoneYet can only see the files it creates there. Disconnecting stops further copies; files
                         already in your Drive stay until you delete them.
+                    </li>
+                    <li>
+                        <strong>Sentry (error monitoring):</strong> when something goes wrong, a report of the error is sent
+                        to Sentry so we can fix it: what failed, the page or request, your browser and device type, and how
+                        long things took. If an error happens in the app, a short replay of the screen leading up to it
+                        is included, with all text, typing, images and drawings hidden, so it shows layout and clicks but
+                        never your tasks or notes. Your name, email and IP address aren&apos;t sent.
                     </li>
                     <li><strong>Our email provider</strong>, to deliver the emails listed above.</li>
                     <li><strong>Our hosting and database providers</strong>, which store and run the service for us.</li>

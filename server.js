@@ -1,5 +1,9 @@
 // Entry point: checks the configuration, then starts the API and the reminder scheduler.
 // The routes and middleware live in app.js.
+// Sentry first. `npm start` already loads it with --import (which also lets it time
+// Express and database calls); this line covers a host that runs `node server.js`
+// directly, so errors are still reported. It only runs once either way.
+import "./instrument.js";
 import app, { allowedOrigins } from "./app.js";
 import { isAiConfigured } from "./services/ai.js";
 import { startReminderScheduler } from "./notifications/reminders.js";

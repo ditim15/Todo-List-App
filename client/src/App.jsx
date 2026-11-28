@@ -1,5 +1,6 @@
 import { lazy, Suspense } from 'react';
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { BrowserRouter, Routes as RouterRoutes, Route } from 'react-router-dom';
+import * as Sentry from '@sentry/react';
 import { AuthProvider } from './auth/AuthContext';
 import ProtectedRoute from './auth/ProtectedRoute';
 import { ThemeProvider } from './theme/ThemeContext';
@@ -19,6 +20,9 @@ import { NudgeLoader } from './components/brand/NudgeLogo';
 
 // Notes pulls in the rich-text editor, so it's loaded only when opened.
 const Notes = lazy(() => import('./pages/Notes'));
+
+// The route table, wrapped so Sentry names page loads and navigations by route.
+const Routes = Sentry.withSentryReactRouterV7Routing(RouterRoutes);
 
 // Top-level route table for the app.
 function App() {

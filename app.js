@@ -1,5 +1,6 @@
 // The Express app: middleware and routes. server.js starts it; tests import it directly
 // (without opening a port or starting the reminder scheduler).
+import * as Sentry from "@sentry/node";
 import express from "express";
 import dotenv from "dotenv";
 import helmet from 'helmet';
@@ -70,6 +71,9 @@ app.use("/cloud", cloudRouter);
 // Contact form; emails the support inbox (SUPPORT_EMAIL). Open to signed-out visitors.
 app.use("/contact", contactRouter);
 
+// Reports server errors (5xx) to Sentry before the handler below answers the request.
+// A no-op unless Sentry was started (instrument.js, with SENTRY_DSN set).
+Sentry.setupExpressErrorHandler(app);
 app.use(errorHandler);
 
 export default app;

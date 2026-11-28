@@ -1,5 +1,8 @@
+// Error monitoring first, so it's running before anything else loads.
+import './instrument'
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
+import * as Sentry from '@sentry/react'
 // Archivo: the one face for display, UI and reading (see --font-display in
 // index.css). Weight axis 100-900.
 import '@fontsource-variable/archivo'
@@ -20,7 +23,12 @@ if (import.meta.env.PROD && 'serviceWorker' in navigator) {
 }
 
 // Entry point: mounts the React app into the #root element defined in index.html.
-createRoot(document.getElementById('root')).render(
+// React's own error hooks report crashes to Sentry (no-ops when it isn't set up).
+createRoot(document.getElementById('root'), {
+  onUncaughtError: Sentry.reactErrorHandler(),
+  onCaughtError: Sentry.reactErrorHandler(),
+  onRecoverableError: Sentry.reactErrorHandler(),
+}).render(
   <StrictMode>
     <App />
   </StrictMode>,

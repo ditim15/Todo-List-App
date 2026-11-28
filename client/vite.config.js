@@ -1,7 +1,8 @@
 import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
-import { defineConfig } from 'vite'
+import { defineConfig, loadEnv } from 'vite'
 import react from '@vitejs/plugin-react'
+import { sentryVitePlugin } from '@sentry/vite-plugin'
 
 // Writes dist/sw.js from src/pwa/sw.js, filling in the list of built files to cache on
 // install (so every page works offline after the first visit) and a version made from
@@ -27,6 +28,24 @@ function serviceWorker() {
 }
 
 // https://vite.dev/config/
-export default defineConfig({
-  plugins: [react(), serviceWorker()],
+export default defineConfig(({ mode }) => {
+  // Readable stack traces in Sentry: with SENTRY_AUTH_TOKEN set at build time (the
+  // host's build settings; never committed), the build makes source maps, uploads them
+  // to the doneyet-frontend project, then deletes them, so they're never served.
+  // Without the token, no source maps are made and nothing is uploaded.
+  const env = loadEnv(mode, process.cwd(), '')
+  const uploadSourceMaps = Boolean(env.SENTRY_AUTH_TOKEN)
+  return {
+    build: { sourcemap: uploadSourceMaps ? 'hidden' : false },
+    plugins: [
+      react(),
+      serviceWorker(),
+      uploadSourceMaps && sentryVitePlugin({
+        org: env.SENTRY_ORG || 'ditim15',
+        project: env.SENTRY_PROJECT || 'doneyet-frontend',
+        authToken: env.SENTRY_AUTH_TOKEN,
+        sourcemaps: { filesToDeleteAfterUpload: ['./dist/**/*.map'] },
+      }),
+    ].filter(Boolean),
+  }
 })
