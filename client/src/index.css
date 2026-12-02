@@ -852,3 +852,23 @@ a {
   padding: 0;
   accent-color: var(--critical);
 }
+
+/* Date and time fields on iOS Safari. WebKit gives them a native look with a minimum
+   width wider than the column, so they stick out past the fields around them, and an
+   empty one can collapse shorter than its neighbours. Dropping the native look lets
+   them size like any other input (tapping still opens the iOS picker), and the value
+   is left-aligned to match the text fields. :where() keeps this at zero specificity so
+   each form's own sizing still wins. */
+:where(input[type="date"], input[type="time"], input[type="datetime-local"]) {
+  -webkit-appearance: none;
+  appearance: none;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+:where(input[type="date"], input[type="time"], input[type="datetime-local"])::-webkit-date-and-time-value {
+  min-height: 1.2em;
+  margin: 0;
+  text-align: left;
+}

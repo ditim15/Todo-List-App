@@ -556,6 +556,14 @@
     padding: 0 16px;
 }
 
+/* Phones: one full-width button per row, not two and an orphan. */
+@media (max-width: 480px) {
+    .notes-empty-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}
+
 /* ---------- Note view ---------- */
 .notes-note-bar {
     display: flex;

@@ -609,6 +609,32 @@
     }
 }
 
+/* Phones: each label sits above its controls so the chips and both dates get the full
+   width (beside the label, the dates were cut off mid-placeholder). */
+@container tasks (max-width: 420px) {
+    .filters-panel {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-2);
+    }
+
+    .filter-group + .filter-group .filter-label {
+        margin-top: var(--space-2);
+    }
+
+    .filter-chips {
+        flex-wrap: wrap;
+        gap: var(--space-2);
+    }
+
+    .filter-dates {
+        gap: var(--space-2);
+    }
+
+    .filter-dates input {
+        padding: 0 10px;
+    }
+}
+
 /* Open + completed lists scroll together inside the task panel. */
 .task-scroll {
     flex: 1;
@@ -906,6 +932,22 @@
 @container tasks (max-width: 480px) {
     .task-edit-fields {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--space-3) var(--space-2);
+    }
+
+    /* The due date gets its own full row, like the reminder and repeat below it, so
+       every field lines up at the same width. */
+    .task-edit-fields label:has(input[type="date"]) {
+        grid-column: 1 / -1;
+    }
+
+    /* While editing, the form takes the whole row: the checkbox would only squeeze it. */
+    .task--editing .task-check-hit {
+        display: none;
+    }
+
+    .task-edit {
+        gap: var(--space-3);
     }
 }
 
@@ -1531,7 +1573,7 @@
     }
 
     .panel {
-        padding: var(--space-3) var(--space-4) var(--space-4);
+        padding: var(--space-4);
     }
 
     /* Lists become a horizontal strip you swipe through. */
@@ -1768,25 +1810,31 @@
         display: none;
     }
 
-    /* Tighter chrome so three rows of Today show in the first screen. */
+    /* Phones: enough room between rows and sections that nothing feels packed, while
+       the first tasks still show on the first screen. */
     .add-task {
-        padding-bottom: var(--space-2);
+        padding-bottom: var(--space-3);
     }
 
     .filters {
-        padding: var(--space-2) 0;
+        padding: var(--space-3) 0;
     }
 
     .task-group-title {
-        margin-top: var(--space-2);
+        margin-top: var(--space-4);
     }
 
     .task {
-        padding: 2px 0;
+        padding: var(--space-2) 0;
+    }
+
+    /* The edit form's shaded box keeps an inset so fields don't touch its edges. */
+    .task.task--editing {
+        padding: var(--space-3);
     }
 
     .task-meta {
-        gap: 2px 10px;
+        gap: var(--space-1) var(--space-3);
     }
 
     .intro h1 {
@@ -1797,19 +1845,12 @@
 @media (max-width: 720px) {
     .dash-main,
     .dash-grid {
-        gap: var(--space-3);
+        gap: var(--space-4);
     }
 
-    .lists-panel {
-        padding-bottom: var(--space-3);
-    }
-
-    .lists-panel .panel-header {
-        margin-bottom: var(--space-2);
-    }
-
+    .lists-panel .panel-header,
     .tasks-panel .panel-header {
-        margin-bottom: var(--space-2);
+        margin-bottom: var(--space-3);
     }
 }
 
