@@ -1,6 +1,6 @@
 // Caps on what the assistant can cost, so nobody can run up the Anthropic bill.
 //
-//   - Per user: at most AI_USER_DAILY_MESSAGES messages a day (default 50). This sits
+//   - Per user: at most AI_USER_DAILY_MESSAGES messages a day (default 20). This sits
 //     on top of the short-term limit in routes/ai.js (20 per 10 minutes).
 //   - App-wide: once the day's estimated spend reaches AI_DAILY_BUDGET_USD (default
 //     $5), the assistant switches off until the next day. This bounds the total cost
@@ -15,7 +15,7 @@ import pool from '../db/pool.js';
 // changes or services/ai.js switches model.
 const PRICE_PER_MILLION_TOKENS = { input: 0.10, output: 0.50 };
 
-const DEFAULT_USER_DAILY_MESSAGES = 50;
+const DEFAULT_USER_DAILY_MESSAGES = 20;
 const DEFAULT_DAILY_BUDGET_USD = 5;
 
 function positiveNumberFromEnv(name, fallback) {
