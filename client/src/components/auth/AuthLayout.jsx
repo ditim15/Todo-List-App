@@ -20,7 +20,8 @@ export function AuthBullet({ children }) {
 
 // Page shell for Login, Register and Not Found: top bar, centered content and footer.
 // `aside` is an optional marketing panel shown beside the card on wide screens.
-function AuthLayout({ aside, children }) {
+// `wide` lifts the 400px form width for long reading pages (components/legal/LegalPage).
+function AuthLayout({ aside, wide = false, children }) {
     const { pathname } = useLocation();
     const { isAuthenticated } = useAuth();
     const onLogin = pathname === '/login';
@@ -56,9 +57,9 @@ function AuthLayout({ aside, children }) {
                 </div>
             </header>
 
-            <main className={`auth-main${aside ? ' auth-main--split' : ''}`}>
+            <main className={`auth-main${aside ? ' auth-main--split' : ''}${wide ? ' auth-main--wide' : ''}`}>
                 {aside && <aside className="auth-aside">{aside}</aside>}
-                <div className="auth-content">{children}</div>
+                <div className={`auth-content${wide ? ' auth-content--wide' : ''}`}>{children}</div>
             </main>
 
             <SiteFooter />

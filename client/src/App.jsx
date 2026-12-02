@@ -15,6 +15,7 @@ import ForgotPassword from './pages/ForgotPassword';
 import ResetPassword from './pages/ResetPassword';
 import Account from './pages/Account';
 import Privacy from './pages/Privacy';
+import Terms from './pages/Terms';
 import Contact from './pages/Contact';
 import { NudgeLoader } from './components/brand/NudgeLogo';
 
@@ -45,6 +46,7 @@ function App() {
                         <Route path="/forgot-password" element={<ForgotPassword />} />
                         <Route path="/reset-password" element={<ResetPassword />} />
                         <Route path="/privacy" element={<Privacy />} />
+                        <Route path="/terms" element={<Terms />} />
                         <Route path="/contact" element={<Contact />} />
                         <Route path="/notes" element={
                             <ProtectedRoute>

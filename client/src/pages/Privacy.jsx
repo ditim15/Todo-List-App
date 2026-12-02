@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import AuthLayout from '../components/auth/AuthLayout';
+import LegalPage from '../components/legal/LegalPage';
 
 // Forwarded to the owner's inbox by Cloudflare Email Routing. Update LAST_UPDATED
 // whenever this page changes.
@@ -10,14 +10,11 @@ const LAST_UPDATED = 'November 27, 2026';
 // feature changes what's collected or who it's shared with, update this page too.
 function Privacy() {
     return (
-        <AuthLayout>
-            <article className="auth-card legal">
-                <h1>Privacy Policy</h1>
-                <p className="legal-updated">Last updated {LAST_UPDATED}</p>
-
+        <LegalPage title="Privacy Policy" updated={LAST_UPDATED}>
                 <p>
                     DoneYet? is a task and reminder app for students. This page explains what we collect,
-                    why, who it's shared with, and how to delete it.
+                    why, who it's shared with, and how to delete it. The rules for using the app are in
+                    our <Link to="/terms">Terms of Service</Link>.
                 </p>
 
                 <h2>What we collect</h2>
@@ -110,8 +107,7 @@ function Privacy() {
 
                 <h2>Contact</h2>
                 <p>Questions about your privacy: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p>
-            </article>
-        </AuthLayout>
+        </LegalPage>
     );
 }
 

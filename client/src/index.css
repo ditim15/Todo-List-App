@@ -749,7 +749,7 @@ a {
   background: var(--critical-text);
 }
 
-/* ---------- Privacy policy ---------- */
+/* ---------- Legal pages (privacy policy, terms of service) ---------- */
 .legal {
   width: min(720px, 100%);
   line-height: var(--leading-body);

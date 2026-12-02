@@ -24,6 +24,7 @@ function SiteFooter({ compact = false }) {
                     )}
                     <Link to="/contact">Contact us</Link>
                     <Link to="/privacy">Privacy</Link>
+                    <Link to="/terms">Terms</Link>
                 </nav>
             </div>
         </footer>

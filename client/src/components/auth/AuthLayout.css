@@ -66,6 +66,15 @@
     max-width: 400px;
 }
 
+/* Long reading pages: start at the top instead of centring, and let the card widen. */
+.auth-main--wide {
+    align-items: flex-start;
+}
+
+.auth-content--wide {
+    max-width: 1320px;
+}
+
 .auth-card h1 {
     font-family: var(--font-display);
 }

@@ -125,8 +125,8 @@ function Register() {
                 </form>
 
                 <p className="auth-consent">
-                    By creating an account, you agree to how we handle your data in our{' '}
-                    <Link to="/privacy">Privacy Policy</Link>.
+                    By creating an account, you agree to our <Link to="/terms">Terms of Service</Link> and
+                    to how we handle your data in our <Link to="/privacy">Privacy Policy</Link>.
                 </p>
 
                 <p className="auth-footer">
