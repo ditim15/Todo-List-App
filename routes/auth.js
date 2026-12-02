@@ -8,6 +8,8 @@ import {
     logoutUser,
     forgotPassword,
     resetPassword,
+    updateAccount,
+    changePassword,
     deleteAccount,
 } from "../controllers/auth.controller.js";
 import rateLimit from 'express-rate-limit';
@@ -49,7 +51,10 @@ router.post("/logout", sessionLimiter, requireAppHeader, logoutUser);
 
 router.post("/forgot-password", resendLimiter, forgotPassword);
 router.post("/reset-password", authLimiter, resetPassword);
-// Re-checks the password, so it gets the login limit against guessing.
+// Account settings for the signed-in user.
+router.patch("/account", sessionLimiter, authenticate, updateAccount);
+// These re-check the password, so they get the login limit against guessing.
+router.post("/password", authLimiter, authenticate, changePassword);
 router.delete("/account", authLimiter, authenticate, deleteAccount);
 
 export default router;

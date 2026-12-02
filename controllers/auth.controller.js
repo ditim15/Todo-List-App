@@ -564,6 +564,76 @@ const resetPassword = async (req, res, next) => {
     }
 };
 
+// ---------- Account settings ----------
+
+// PATCH /auth/account { name }: renames the signed-in user. Returns the updated user.
+const updateAccount = async (req, res, next) => {
+    try {
+        const name = typeof req.body?.name === 'string' ? req.body.name.trim() : '';
+        if (!name) {
+            return res.status(400).json({ message: "Please enter your name" });
+        }
+        if (name.length > NAME_MAX_LENGTH) {
+            return res.status(400).json({ message: `Name must be ${NAME_MAX_LENGTH} characters or fewer` });
+        }
+
+        const updated = await pool.query(
+            'UPDATE users SET name = $1 WHERE id = $2 RETURNING id, name, email',
+            [name, req.user.id]
+        );
+        if (updated.rowCount === 0) {
+            return res.status(404).json({ message: "Account not found" });
+        }
+        res.status(200).json({ message: "Your name has been updated.", user: updated.rows[0] });
+    } catch (err) {
+        next(err);
+    }
+};
+
+// POST /auth/password { currentPassword, newPassword }: changes the password of the
+// signed-in user. The current password is checked so a session left open on a shared
+// computer can't take over the account. Every other device is logged out (as with a
+// reset); this one gets a fresh session, so the user stays signed in here.
+const changePassword = async (req, res, next) => {
+    try {
+        const { currentPassword, newPassword } = req.body ?? {};
+        if (typeof currentPassword !== 'string' || currentPassword.length === 0) {
+            return res.status(400).json({ message: "Enter your current password" });
+        }
+        const passwordError = validatePassword(newPassword);
+        if (passwordError) {
+            return res.status(400).json({ message: passwordError });
+        }
+
+        const result = await pool.query('SELECT id, password FROM users WHERE id = $1', [req.user.id]);
+        const user = result.rows[0];
+        if (!user) {
+            clearRefreshCookie(res);
+            return res.status(404).json({ message: "Account not found" });
+        }
+        if (!(await bcrypt.compare(currentPassword, user.password))) {
+            return res.status(403).json({ message: "Your current password isn't right" });
+        }
+        if (await bcrypt.compare(newPassword, user.password)) {
+            return res.status(400).json({ message: "Your new password must be different from your current one" });
+        }
+
+        const hashedPassword = await bcrypt.hash(newPassword, 10);
+        await pool.query('UPDATE users SET password = $1 WHERE id = $2', [hashedPassword, user.id]);
+        // Any reset link sent before now would undo this change, so it stops working.
+        await pool.query('DELETE FROM password_reset_tokens WHERE user_id = $1', [user.id]);
+        await revokeAllSessions(user.id);
+        const accessToken = await startSession(res, user.id);
+
+        res.status(200).json({
+            message: "Your password has been changed. You've been logged out on your other devices.",
+            accessToken
+        });
+    } catch (err) {
+        next(err);
+    }
+};
+
 // ---------- Account deletion ----------
 
 // DELETE /auth/account { password }: permanently deletes the signed-in user. The
@@ -604,5 +674,7 @@ export {
     logoutUser,
     forgotPassword,
     resetPassword,
+    updateAccount,
+    changePassword,
     deleteAccount
 }

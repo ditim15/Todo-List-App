@@ -55,6 +55,8 @@ Server runs on `http://localhost:4000` by default
 | POST   | `/auth/logout`       | Revoke this browser's refresh token and clear the cookie. Needs `X-Requested-With: nudge` | Cookie |
 | POST   | `/auth/forgot-password` | Email a password reset link to `email` (same response whether or not it's registered; 60s cooldown per account) | No |
 | POST   | `/auth/reset-password` | Set a new `password` using the emailed link's `token`. Logs out every session | No |
+| PATCH  | `/auth/account`      | Rename the signed-in user. Body: `{ name }`. Returns the updated `user` | Yes |
+| POST   | `/auth/password`     | Change the password. Body: `{ currentPassword, newPassword }`. Logs out every other session and returns this device's new `accessToken` (and refresh cookie) | Yes |
 | DELETE | `/auth/account`      | Permanently delete the signed-in account and all of its data. Body: `{ password }` | Yes |
 
 ### Todos

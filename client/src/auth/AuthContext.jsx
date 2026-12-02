@@ -117,6 +117,13 @@ export function AuthProvider({ children }) {
     // Signs out here and revokes the refresh token on the server (which also clears its
     // cookie). The local sign-out happens either way: if the server can't be reached,
     // the token still expires on its own after 7 days.
+    // After an account change: a renamed user, or the new access token a password
+    // change hands back (it ends every other session, including the old token).
+    function updateSession({ user: nextUser, accessToken: nextToken }) {
+        if (nextUser) setUser(nextUser);
+        if (nextToken) setAccessToken(nextToken);
+    }
+
     function logout() {
         logoutUser().catch(() => {});
         clearSession();
@@ -170,6 +177,7 @@ export function AuthProvider({ children }) {
         verifyEmail,
         logout,
         clearSession,
+        updateSession,
     };
 
     return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

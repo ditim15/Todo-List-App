@@ -105,6 +105,101 @@ describe('refresh and logout', () => {
     });
 });
 
+describe('change name', () => {
+    test('renames the signed-in user and trims the name', async () => {
+        const user = await createUser();
+        const { body } = await login(user.email);
+        const res = await request(app).patch('/auth/account')
+            .set('Authorization', `Bearer ${body.accessToken}`)
+            .send({ name: '  Sam Rivera  ' });
+        assert.equal(res.status, 200);
+        assert.deepEqual(res.body.user, { id: user.id, name: 'Sam Rivera', email: user.email });
+        const stored = await pool.query('SELECT name FROM users WHERE id = $1', [user.id]);
+        assert.equal(stored.rows[0].name, 'Sam Rivera');
+    });
+
+    test('rejects a blank or too-long name', async () => {
+        const user = await createUser();
+        const { body } = await login(user.email);
+        const auth = { Authorization: `Bearer ${body.accessToken}` };
+        const blank = await request(app).patch('/auth/account').set(auth).send({ name: '   ' });
+        const long = await request(app).patch('/auth/account').set(auth).send({ name: 'x'.repeat(101) });
+        assert.equal(blank.status, 400);
+        assert.equal(long.status, 400);
+    });
+
+    test('needs to be signed in', async () => {
+        const res = await request(app).patch('/auth/account').send({ name: 'Sam' });
+        assert.equal(res.status, 401);
+    });
+});
+
+describe('change password', () => {
+    const NEW_PASSWORD = 'Brand-new-pass2!';
+
+    test('requires the current password', async () => {
+        const user = await createUser();
+        const { body } = await login(user.email);
+        const res = await request(app).post('/auth/password')
+            .set('Authorization', `Bearer ${body.accessToken}`)
+            .send({ currentPassword: 'Wrong-pass1!', newPassword: NEW_PASSWORD });
+        assert.equal(res.status, 403);
+        assert.equal((await login(user.email)).status, 200, 'the old password still works');
+    });
+
+    test('enforces the password rules and refuses the same password', async () => {
+        const user = await createUser();
+        const { body } = await login(user.email);
+        const auth = { Authorization: `Bearer ${body.accessToken}` };
+        const weak = await request(app).post('/auth/password').set(auth)
+            .send({ currentPassword: PASSWORD, newPassword: 'password' });
+        assert.equal(weak.status, 400);
+        assert.match(weak.body.message, /Password must include/);
+        const same = await request(app).post('/auth/password').set(auth)
+            .send({ currentPassword: PASSWORD, newPassword: PASSWORD });
+        assert.equal(same.status, 400);
+    });
+
+    test('changes the password, logs out other devices and keeps this one signed in', async () => {
+        const user = await createUser();
+        const here = await login(user.email);
+        const elsewhere = await login(user.email);
+        const elsewhereCookie = refreshCookieFrom(elsewhere);
+        await pool.query(
+            "INSERT INTO password_reset_tokens (user_id, token_hash, expires_at) VALUES ($1, 'old-link', NOW() + INTERVAL '1 hour')",
+            [user.id]
+        );
+
+        const res = await request(app).post('/auth/password')
+            .set('Authorization', `Bearer ${here.body.accessToken}`)
+            .send({ currentPassword: PASSWORD, newPassword: NEW_PASSWORD });
+        assert.equal(res.status, 200);
+        assert.ok(res.body.accessToken);
+        const newCookie = refreshCookieFrom(res);
+        assert.ok(newCookie, 'this device gets a new session cookie');
+
+        // The new password works and the old one doesn't.
+        assert.equal((await login(user.email)).status, 401);
+        assert.equal((await login(user.email, NEW_PASSWORD)).status, 200);
+
+        // Other devices are logged out: old access tokens and refresh cookies stop working.
+        const oldAccess = await request(app).get('/todos').set('Authorization', `Bearer ${elsewhere.body.accessToken}`);
+        assert.equal(oldAccess.status, 401);
+        const oldRefresh = await request(app).post('/auth/refresh').set(CSRF).set('Cookie', elsewhereCookie);
+        assert.equal(oldRefresh.status, 401);
+
+        // This device carries on with the new token and cookie.
+        const newAccess = await request(app).get('/todos').set('Authorization', `Bearer ${res.body.accessToken}`);
+        assert.equal(newAccess.status, 200);
+        const newRefresh = await request(app).post('/auth/refresh').set(CSRF).set('Cookie', newCookie);
+        assert.equal(newRefresh.status, 200);
+
+        // A reset link sent before the change no longer works.
+        const links = await pool.query('SELECT COUNT(*)::int AS n FROM password_reset_tokens WHERE user_id = $1', [user.id]);
+        assert.equal(links.rows[0].n, 0);
+    });
+});
+
 describe('delete account', () => {
     test('requires the right password', async () => {
         const user = await createUser();
