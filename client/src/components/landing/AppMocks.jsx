@@ -145,6 +145,56 @@ export function TodayMock() {
     );
 }
 
+// Notes preview: a task's own notes folder (its due date and priority shown on top),
+// the starter notes plus a PDF, and the open note with a checklist and a pen circle
+// drawn round the next step, like ink on a printed page.
+const NOTE_STEPS = [
+    { text: 'Pick a thesis', done: true },
+    { text: 'Outline three arguments', done: true },
+    { text: 'First draft by Thursday', done: false, circled: true },
+    { text: 'Edit on Sunday', done: false },
+];
+
+export function NotesMock() {
+    return (
+        <MockWindow title="Notes">
+            <div className="mock-folder">
+                <span className="mock-folder-name">History essay</span>
+                <span className="mock-task-meta">
+                    <span className="mock-chip">History 210</span>
+                    <span className="mock-priority"><Dot priority="high" />High</span>
+                    <span>Due Thu</span>
+                </span>
+            </div>
+            <div className="mock-notes">
+                <ul className="mock-note-list">
+                    <li className="is-open">Plan the timeline</li>
+                    <li>Topics to cover</li>
+                    <li className="mock-note-file">sources.pdf</li>
+                </ul>
+                <div className="mock-note">
+                    <span className="mock-note-title">Plan the timeline</span>
+                    <ul className="mock-note-checks">
+                        {NOTE_STEPS.map((step) => (
+                            <li key={step.text} className={step.done ? 'is-done' : undefined}>
+                                <span className={`mock-check${step.done ? ' mock-check--on' : ''}`} />
+                                <span className={step.circled ? 'mock-circled' : undefined}>
+                                    {step.text}
+                                    {step.circled && (
+                                        <svg className="mock-ink-circle" viewBox="0 0 100 40" preserveAspectRatio="none">
+                                            <path d="M8 22C6 9 40 3 70 5S99 16 95 26 55 39 28 36 2 28 14 12" />
+                                        </svg>
+                                    )}
+                                </span>
+                            </li>
+                        ))}
+                    </ul>
+                </div>
+            </div>
+        </MockWindow>
+    );
+}
+
 export function FiltersMock() {
     return (
         <MockWindow title="All tasks">

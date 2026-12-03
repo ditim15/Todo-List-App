@@ -663,6 +663,140 @@ html:has(.landing) {
     border-top: none;
 }
 
+/* Notes mock: the task's folder on top, then the note list beside the open note. */
+.mock-folder {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    padding-bottom: var(--space-3);
+    border-bottom: var(--border-thick) solid var(--rule);
+}
+
+.mock-folder-name {
+    color: var(--ink);
+    font-size: var(--text-lg);
+    font-weight: 850;
+    letter-spacing: -0.03em;
+}
+
+.mock-notes {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: var(--space-4);
+    padding-top: var(--space-3);
+}
+
+.mock-note-list {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    color: var(--ink-2);
+}
+
+.mock-note-list li {
+    padding: var(--space-2) 0;
+    border-top: var(--border) solid var(--line);
+}
+
+.mock-note-list li:first-child {
+    border-top: none;
+}
+
+.mock-note-list .is-open {
+    color: var(--ink);
+    font-weight: 700;
+}
+
+/* An attachment reads as a small file chip, like the app's PDF chips. */
+.mock-note-file::before {
+    content: "PDF";
+    margin-right: var(--space-2);
+    padding: 1px 4px;
+    border: var(--border) solid var(--line-strong);
+    border-radius: var(--radius-sm);
+    color: var(--ink-3);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+}
+
+.mock-note {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    min-width: 0;
+}
+
+.mock-note-title {
+    color: var(--ink);
+    font-weight: 800;
+}
+
+.mock-note-checks {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    color: var(--ink-2);
+}
+
+.mock-note-checks li {
+    display: flex;
+    gap: var(--space-2);
+}
+
+.mock-note-checks .is-done span:last-child {
+    color: var(--ink-3);
+    text-decoration: line-through;
+    text-decoration-color: var(--biro);
+    text-decoration-thickness: 2px;
+}
+
+/* A loose pen loop round the next step, drawn in the biro colour. */
+.mock-circled {
+    position: relative;
+    color: var(--ink);
+    font-weight: 700;
+}
+
+.mock-ink-circle {
+    position: absolute;
+    inset: -7px -10px -6px -8px;
+    width: calc(100% + 18px);
+    height: calc(100% + 13px);
+    overflow: visible;
+    pointer-events: none;
+}
+
+.mock-ink-circle path {
+    fill: none;
+    stroke: var(--biro);
+    stroke-width: 2;
+    stroke-linecap: round;
+    vector-effect: non-scaling-stroke;
+}
+
+/* Narrow sheets: the note list becomes a row of tabs above the note. */
+@media (max-width: 480px) {
+    .mock-notes {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .mock-note-list {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 0 var(--space-4);
+    }
+
+    .mock-note-list li {
+        border-top: none;
+    }
+}
+
 /* Overdue reads as a fact: ink text with a small red marker, like the app. */
 .mock-overdue {
     display: inline-flex;
@@ -867,6 +1001,22 @@ html:has(.landing) {
     transform: rotate(-1deg);
 }
 
+/* Notes: the band mirrored (preview left, copy right) so it doesn't echo the Today band.
+   It sits on paper like the steps below it, so a hairline marks where the steps begin. */
+.band--reverse .band-visual {
+    order: -1;
+}
+
+.band--reverse .band-visual .mock-window {
+    margin-left: 0;
+    margin-right: auto;
+    transform: rotate(1deg);
+}
+
+.section--notes + .section--steps {
+    border-top: var(--border) solid var(--line);
+}
+
 /* Two previews side by side. */
 .lanes {
     display: grid;
@@ -993,6 +1143,11 @@ html:has(.landing) {
 
     .band-visual .mock-window {
         margin-left: 0;
+    }
+
+    /* Stacked, every band reads copy first, preview second. */
+    .band--reverse .band-visual {
+        order: 0;
     }
 
     .lane--narrow {

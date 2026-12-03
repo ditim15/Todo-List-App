@@ -3,7 +3,7 @@ import { useAuth } from '../auth/AuthContext';
 import ThemeToggle from '../components/ThemeToggle';
 import NudgeLogo from '../components/brand/NudgeLogo';
 import SiteFooter from '../components/SiteFooter';
-import { FiltersMock, ListsMock, PlannerMock, Strike, TodayMock } from '../components/landing/AppMocks';
+import { FiltersMock, ListsMock, NotesMock, PlannerMock, Strike, TodayMock } from '../components/landing/AppMocks';
 import { CheckIcon } from '../components/landing/FeatureIcons';
 import './static/Splash.css';
 
@@ -11,12 +11,12 @@ import './static/Splash.css';
 // sections, one inverted ink band, and two hand marks: the biro strike for what is done
 // and the highlighter swipe for what is next (both used once in the headline).
 
-// Only features the sections below don't already show (deadlines, lists, priorities
-// and filters each get their own preview further down).
+// Only features the sections below don't already show (deadlines, lists, priorities,
+// filters and notes each get their own preview further down).
 const FEATURES = [
     {
         title: 'Reminders in your inbox',
-        text: 'Pick the day of, a day before or a week before, and DoneYet? emails you at the time you choose.',
+        text: 'On the day, a few days before or a week before: DoneYet? emails you at the time you choose.',
     },
     {
         title: 'An assistant that writes tasks for you',
@@ -64,6 +64,7 @@ function Splash() {
                     </Link>
                     <nav className="landing-links" aria-label="Page sections">
                         <a href="#features">Features</a>
+                        <a href="#notes">Notes</a>
                         <a href="#how-it-works">How it works</a>
                     </nav>
                     <div className="landing-actions">
@@ -93,8 +94,9 @@ function Splash() {
                                 <span className="hl">before it&apos;s due.</span>
                             </h1>
                             <p className="hero-lead">
-                                DoneYet? sorts every lab, essay and exam by class and priority, then tells you
-                                what to work on next. No weekend of setup required.
+                                DoneYet? sorts every lab, essay and exam by class and priority, tells you what
+                                to work on next, and keeps your notes right beside each task. No weekend of
+                                setup required.
                             </p>
                             <div className="hero-ctas">
                                 <Link to={primaryCta.to} className="btn btn-primary btn-lg">{primaryCta.label}</Link>
@@ -162,7 +164,7 @@ function Splash() {
                             <figcaption>
                                 <h3>Every class in its own lane</h3>
                                 <p>
-                                    Group tasks by course, club or job. Click a list to focus on just that class,
+                                    Group tasks by course, club or job. Pick a list to focus on just that class,
                                     and rename lists as the semester changes.
                                 </p>
                             </figcaption>
@@ -177,6 +179,28 @@ function Splash() {
                                 </p>
                             </figcaption>
                         </figure>
+                    </div>
+                </section>
+
+                <section id="notes" className="section section--notes">
+                    <div className="section-inner band band--reverse">
+                        <div className="band-copy">
+                            <h2>Notes that live next to the work</h2>
+                            <p>
+                                Give any task its own folder, with starter notes like "Plan the timeline" and
+                                "Topics to cover" already there. Lecture notes, slides and study guides sit beside
+                                the deadline they're for.
+                            </p>
+                            <ul className="check-list">
+                                <Bullet>Headings, checklists, images and PDFs, saved as you type</Bullet>
+                                <Bullet>Sketch a diagram, or write over a note with a stylus</Bullet>
+                                <Bullet>Ask the assistant to explain a note or quiz you on it</Bullet>
+                                <Bullet>Back a folder up to your Google Drive as Word files</Bullet>
+                            </ul>
+                        </div>
+                        <div className="band-visual">
+                            <NotesMock />
+                        </div>
                     </div>
                 </section>
 

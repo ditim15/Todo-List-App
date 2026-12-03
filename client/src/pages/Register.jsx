@@ -56,8 +56,8 @@ function Register() {
                     <h2>Every class and deadline in one calm place.</h2>
                     <ul className="check-list">
                         <AuthBullet>A list and progress bar for each course</AuthBullet>
-                        <AuthBullet>High, medium and low priorities at a glance</AuthBullet>
-                        <AuthBullet>Overdue work flagged so nothing slips</AuthBullet>
+                        <AuthBullet>Email reminders before things are due</AuthBullet>
+                        <AuthBullet>Notes and study guides right beside each task</AuthBullet>
                     </ul>
                     <ListsMock />
                 </>
