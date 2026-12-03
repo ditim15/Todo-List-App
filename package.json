@@ -1,7 +1,7 @@
 {
   "name": "todo-list-app",
   "version": "1.0.0",
-  "description": "Backend API for DoneYet?, a gentle-reminder task app for students",
+  "description": "DoneYet?, a task and notes web app for students with gentle email reminders",
   "main": "server.js",
   "scripts": {
     "start": "node --import ./instrument.js server.js",
