@@ -182,7 +182,7 @@ export function NotesMock() {
                                     {step.text}
                                     {step.circled && (
                                         <svg className="mock-ink-circle" viewBox="0 0 100 40" preserveAspectRatio="none">
-                                            <path d="M8 22C6 9 40 3 70 5S99 16 95 26 55 39 28 36 2 28 14 12" />
+                                            <path pathLength="1" d="M8 22C6 9 40 3 70 5S99 16 95 26 55 39 28 36 2 28 14 12" />
                                         </svg>
                                     )}
                                 </span>

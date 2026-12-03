@@ -1115,8 +1115,121 @@ html:has(.landing) {
     font-size: var(--text-sm);
 }
 
-/* Sections are always visible. The page has one authored motion moment: the strike
-   and the highlighter landing in the hero headline and week sheet. */
+/* ---------- Scroll reveal (see hooks/useScrollReveal) ---------- */
+/* Content eases up into place as it enters the screen, once. Everything is visible by
+   default: the hidden starting state only applies under .reveal-on, which the hook adds
+   when JS runs and the visitor hasn't asked for reduced motion. Individual translate /
+   rotate / scale properties are used so they compose with the sheets' own tilt. */
+.reveal-on [data-reveal] {
+    --reveal-delay: calc(var(--reveal-i, 0) * 110ms);
+    transition:
+        opacity 700ms var(--ease) var(--reveal-delay),
+        translate 900ms var(--ease) var(--reveal-delay),
+        rotate 1100ms var(--ease) var(--reveal-delay),
+        scale 900ms var(--ease) var(--reveal-delay);
+}
+
+.reveal-on [data-reveal]:not(.is-in) {
+    opacity: 0;
+    translate: 0 28px;
+}
+
+/* Preview sheets: dropped onto the page, settling from a steeper tilt. */
+.reveal-on [data-reveal="sheet"]:not(.is-in) {
+    translate: 0 56px;
+    rotate: 2.5deg;
+    scale: 0.96;
+}
+
+.reveal-on .band--reverse [data-reveal="sheet"]:not(.is-in),
+.reveal-on .lane--wide[data-reveal="sheet"]:not(.is-in) {
+    rotate: -2.5deg;
+}
+
+/* Lists: the container stays put and its rows follow one after another. */
+.reveal-on [data-reveal="list"]:not(.is-in) {
+    opacity: 1;
+    translate: none;
+}
+
+.reveal-on [data-reveal="list"] > li {
+    transition:
+        opacity 600ms var(--ease) var(--row-delay, 0ms),
+        translate 800ms var(--ease) var(--row-delay, 0ms);
+}
+
+.reveal-on [data-reveal="list"]:not(.is-in) > li {
+    opacity: 0;
+    translate: 0 18px;
+}
+
+.reveal-on [data-reveal="list"] > li:nth-child(2) { --row-delay: 90ms; }
+.reveal-on [data-reveal="list"] > li:nth-child(3) { --row-delay: 180ms; }
+.reveal-on [data-reveal="list"] > li:nth-child(4) { --row-delay: 270ms; }
+.reveal-on [data-reveal="list"] > li:nth-child(5) { --row-delay: 360ms; }
+.reveal-on [data-reveal="list"] > li:nth-child(n + 6) { --row-delay: 450ms; }
+
+/* Once a sheet lands, its marks are made: the highlighter sweeps, list progress fills
+   and the pen loop is drawn round the next step. */
+.reveal-on [data-reveal="sheet"]:not(.is-in) .hl {
+    background-size: 0% var(--hl-band);
+    color: var(--ink);
+}
+
+.reveal-on [data-reveal="sheet"].is-in .hl {
+    animation: hl-draw 700ms var(--ease) calc(var(--reveal-delay) + 450ms) both;
+}
+
+.reveal-on [data-reveal="sheet"] .mock-progress span {
+    transform-origin: left center;
+    transition: scale 1000ms var(--ease) calc(var(--reveal-delay) + 350ms);
+}
+
+.reveal-on [data-reveal="sheet"]:not(.is-in) .mock-progress span {
+    scale: 0 1;
+}
+
+.reveal-on [data-reveal="sheet"] .mock-ink-circle path {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset 900ms var(--ease) calc(var(--reveal-delay) + 650ms);
+}
+
+.reveal-on [data-reveal="sheet"]:not(.is-in) .mock-ink-circle path {
+    stroke-dashoffset: 1;
+}
+
+/* Scroll-linked drift: where the browser supports scroll timelines, the preview sheets
+   move a touch slower than the page as it scrolls, so they feel laid on top of it. */
+@supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+        .band-visual,
+        .lane {
+            animation: sheet-drift linear both;
+            animation-timeline: view();
+            animation-range: cover;
+        }
+
+        .lane--narrow {
+            --drift: 56px;
+        }
+    }
+}
+
+@keyframes sheet-drift {
+    from { transform: translateY(var(--drift, 32px)); }
+    to { transform: translateY(calc(var(--drift, 32px) * -1)); }
+}
+
+@media print {
+    .reveal-on [data-reveal],
+    .reveal-on [data-reveal] > li {
+        opacity: 1 !important;
+        translate: none !important;
+        rotate: none !important;
+        scale: none !important;
+    }
+}
 
 /* ---------- Responsive ---------- */
 @media (max-width: 960px) {

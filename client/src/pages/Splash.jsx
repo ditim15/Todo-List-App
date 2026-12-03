@@ -5,6 +5,7 @@ import NudgeLogo from '../components/brand/NudgeLogo';
 import SiteFooter from '../components/SiteFooter';
 import { FiltersMock, ListsMock, NotesMock, PlannerMock, Strike, TodayMock } from '../components/landing/AppMocks';
 import { CheckIcon } from '../components/landing/FeatureIcons';
+import useScrollReveal from '../hooks/useScrollReveal';
 import './static/Splash.css';
 
 // Design direction: "Highlighted Handout" (see .impeccable/surfaces). Ruled handout
@@ -50,13 +51,14 @@ function Bullet({ children }) {
 // Public landing page, pitched at students.
 function Splash() {
     const { isAuthenticated } = useAuth();
+    const revealRef = useScrollReveal();
 
     const primaryCta = isAuthenticated
         ? { to: '/dashboard', label: 'Open your dashboard' }
         : { to: '/register', label: 'Get started free' };
 
     return (
-        <div className="landing">
+        <div className="landing" ref={revealRef}>
             <header className="landing-nav">
                 <div className="landing-nav-inner">
                     <Link to="/" className="landing-brand">
@@ -85,7 +87,7 @@ function Splash() {
                 <section className="hero">
                     <div className="hero-inner">
                         <div className="hero-copy">
-                            <h1>
+                            <h1 data-reveal style={{ '--reveal-i': 0 }}>
                                 Every assignment this semester,{' '}
                                 <span className="hero-strike">
                                     crossed off
@@ -93,22 +95,22 @@ function Splash() {
                                 </span>{' '}
                                 <span className="hl">before it&apos;s due.</span>
                             </h1>
-                            <p className="hero-lead">
+                            <p className="hero-lead" data-reveal style={{ '--reveal-i': 1 }}>
                                 DoneYet? sorts every lab, essay and exam by class and priority, tells you what
                                 to work on next, and keeps your notes right beside each task. No weekend of
                                 setup required.
                             </p>
-                            <div className="hero-ctas">
+                            <div className="hero-ctas" data-reveal style={{ '--reveal-i': 2 }}>
                                 <Link to={primaryCta.to} className="btn btn-primary btn-lg">{primaryCta.label}</Link>
                                 <a href="#features" className="text-link">See what's inside</a>
                             </div>
-                            <ul className="hero-points" aria-label="At a glance">
+                            <ul className="hero-points" aria-label="At a glance" data-reveal style={{ '--reveal-i': 3 }}>
                                 <li><CheckIcon />Free to use</li>
                                 <li><CheckIcon />Phone and laptop</li>
                                 <li><CheckIcon />Light and dark mode</li>
                             </ul>
                         </div>
-                        <div className="hero-visual">
+                        <div className="hero-visual" data-reveal="sheet" style={{ '--reveal-i': 2 }}>
                             <PlannerMock />
                         </div>
                     </div>
@@ -116,14 +118,14 @@ function Splash() {
 
                 <section id="features" className="section section--features section--ink">
                     <div className="section-inner features">
-                        <div className="features-heading">
+                        <div className="features-heading" data-reveal>
                             <h2>Built for how a student week actually goes</h2>
                             <p>
                                 Lectures, labs, group projects and a job on the side. Each gets a place, without
                                 you having to run a productivity system.
                             </p>
                         </div>
-                        <ol className="feature-list">
+                        <ol className="feature-list" data-reveal="list">
                             {FEATURES.map(({ title, text }) => (
                                 <li
                                     key={title}
@@ -139,19 +141,19 @@ function Splash() {
 
                 <section className="section section--band">
                     <div className="section-inner band">
-                        <div className="band-copy">
+                        <div className="band-copy" data-reveal>
                             <h2>A gentle nudge toward what's next</h2>
                             <p>
                                 Your dashboard opens on today: how many things are due, then your tasks sorted
                                 into Today, Coming up and No due date. No digging through syllabi the night before.
                             </p>
-                            <ul className="check-list">
+                            <ul className="check-list" data-reveal="list">
                                 <Bullet>Overdue work stays at the top of Today, so it can't slip by</Bullet>
                                 <Bullet>The next thing to work on is highlighted for you</Bullet>
                                 <Bullet>"Coming up" lines up your next deadlines across every class</Bullet>
                             </ul>
                         </div>
-                        <div className="band-visual">
+                        <div className="band-visual" data-reveal="sheet" style={{ '--reveal-i': 1 }}>
                             <TodayMock />
                         </div>
                     </div>
@@ -159,7 +161,7 @@ function Splash() {
 
                 <section className="section section--lanes section--ink">
                     <div className="section-inner lanes">
-                        <figure className="lane lane--wide">
+                        <figure className="lane lane--wide" data-reveal="sheet">
                             <ListsMock />
                             <figcaption>
                                 <h3>Every class in its own lane</h3>
@@ -169,7 +171,7 @@ function Splash() {
                                 </p>
                             </figcaption>
                         </figure>
-                        <figure className="lane lane--narrow">
+                        <figure className="lane lane--narrow" data-reveal="sheet" style={{ '--reveal-i': 2 }}>
                             <FiltersMock />
                             <figcaption>
                                 <h3>Cut through the noise in exam week</h3>
@@ -184,21 +186,21 @@ function Splash() {
 
                 <section id="notes" className="section section--notes">
                     <div className="section-inner band band--reverse">
-                        <div className="band-copy">
+                        <div className="band-copy" data-reveal>
                             <h2>Notes that live next to the work</h2>
                             <p>
                                 Give any task its own folder, with starter notes like "Plan the timeline" and
                                 "Topics to cover" already there. Lecture notes, slides and study guides sit beside
                                 the deadline they're for.
                             </p>
-                            <ul className="check-list">
+                            <ul className="check-list" data-reveal="list">
                                 <Bullet>Headings, checklists, images and PDFs, saved as you type</Bullet>
                                 <Bullet>Sketch a diagram, or write over a note with a stylus</Bullet>
                                 <Bullet>Ask the assistant to explain a note or quiz you on it</Bullet>
                                 <Bullet>Back a folder up to your Google Drive as Word files</Bullet>
                             </ul>
                         </div>
-                        <div className="band-visual">
+                        <div className="band-visual" data-reveal="sheet" style={{ '--reveal-i': 1 }}>
                             <NotesMock />
                         </div>
                     </div>
@@ -206,10 +208,10 @@ function Splash() {
 
                 <section id="how-it-works" className="section section--steps">
                     <div className="section-inner">
-                        <div className="steps-heading">
+                        <div className="steps-heading" data-reveal>
                             <h2>Set up in minutes, not a weekend</h2>
                         </div>
-                        <ol className="steps">
+                        <ol className="steps" data-reveal="list">
                             {STEPS.map((step, i) => (
                                 <li
                                     key={step.title}
@@ -226,8 +228,8 @@ function Splash() {
 
                 <section className="section section--cta">
                     <div className="section-inner cta">
-                        <h2>Add your first class in under a minute.</h2>
-                        <div className="cta-actions">
+                        <h2 data-reveal>Add your first class in under a minute.</h2>
+                        <div className="cta-actions" data-reveal style={{ '--reveal-i': 1 }}>
                             <Link to={primaryCta.to} className="btn btn-primary btn-lg">{primaryCta.label}</Link>
                             {!isAuthenticated && (
                                 <p>
